@@ -95,11 +95,65 @@ The game features first-class input abstraction with support for PlayStation 5 D
 
 ---
 
-## 🎭 Character Acting Library (Appendix C)
+---
 
-* **Neutral / Idle:** Balanced posture, natural breathing, looking around every 8–10 seconds.
-* **Determined:** Forward gaze, firm stance, scarf fluttering in the breeze.
-* **Worried / Danger:** Brows raised inward, reduced motion when approaching traps.
-* **Relieved:** Exhale, shoulders drop, small smile upon reaching a Checkpoint Lantern.
-* **Celebrating / Victory:** Raised arms, modest smile, upward camera tilt at the Torana Gateway.
+## 🎭 High-Fidelity Character Anatomy & Acting System (`Player.js`)
+
+Replacing crude block silhouettes with a high-fidelity stylized 2D procedural rendering of protagonist **Kabir**:
+
+```
+           [ Styled Black Wavy Hair & Crown ]
+           [ Saffron Embroidered Headband + Trailing Ribbons ]
+           [ Expressive Eyes (Warm Amber Irises, Sclera, Blinking Cycle) ]
+           [ Ear with Traditional Gold Stud Earring ]
+           [ Warm Indian Terracotta Skin Contour & Shading ]
+                         │
+     ┌───────────────────┴───────────────────┐
+     │                                       │
+[ Flowing Silk Scarf ]               [ Tailored Peacock Teal Kurta ]
+(Multi-point Bezier Waves,           (Nehru Stand Collar, Gold Placket,
+ Shadow Folds & Gold Tassels)         Cross-Chest Leather Baldric Strap)
+     │                                       │
+[ Stitched Travel Satchel ]          [ Articulated Limbs & Brass Kada ]
+(Top-strapped bedroll & buckle)      (Forearm rotation, gripping hands, fists)
+     │                                       │
+     └───────────────────┬───────────────────┘
+                         │
+           [ Contoured Forest Olive Trousers ]
+           [ Layered Hiking Boots (Tread Soles, Laces, Toe Contour) ]
+           [ Ground Contact Elliptical Shadow (Squash/Stretch/Fade) ]
+```
+
+### Full Acting State Machine
+* **Idle Acting Phases:**
+  * **Phase 1: Deep Breathing ($0 - 4\text{s}$):** Natural chest heave (`Math.sin(t * 3.0) * 1.2px`), subtle scarf sway, balanced weight distribution.
+  * **Phase 2: Curious Exploration ($4 - 7.2\text{s}$):** Head tilts up ($0.12\text{rad}$), eyes sweep across scenery ($gazeX \pm 2.5\text{px}$), foreground hand raises to chin.
+  * **Phase 3: Gear Adjustment ($7.2 - 10.5\text{s}$):** Rolling shoulder heave, tightening baldric satchel strap, relieved blink.
+* **Sprint & Run Cycle ($16^\circ$ Forward Lean):**
+  * Dynamic aerodynamic lean, high knee drive, synchronized arm swing with rolled cuffs, trailing headband ribbons, and kicked-up dust puffs.
+* **Sonic Dash Burst:**
+  * Low knife-edge horizontal dive posture ($0.42\text{rad}$ lean), arms swept back, emitting trailing translucent ghost afterimages.
+* **Airborne Dynamics (Jump Rise & Fall):**
+  * **Rise:** Upward elongated silhouette ($0.72\times$ width, $1.32\times$ height), legs tucked, upward alert gaze ($gazeY = -2$).
+  * **Fall:** Outstretched arms for balance, downward landing anticipation ($gazeY = +1.5$), trailing scarf flutter.
+* **Damage Recoil:**
+  * Severe $20^\circ$ backward recoil, defensive raised arm block, clutched grimacing eyelids, red damage i-frame flashing.
+* **Triumphant Victory:**
+  * Joyful leap, right fist pumped skyward with glistening star catchlights, radiant smile with teeth flash, floating celebration sparkles.
+
+---
+
+## 🔊 High-Fidelity Synthesized Audio Architecture (`Audio.js`)
+
+Zero external audio asset footprint; 100% real-time WebAudio synthesis crafted with authentic Indian acoustic textures:
+
+| Sound Effect | Synthesis Method | Acoustic Texture |
+| :--- | :--- | :--- |
+| **Tactile Footsteps** | Bandpass noise burst + 90Hz resonant pitch drop | Stepped surface friction for grass, stone, and wood with left/right foot pitch alternation. |
+| **Spring Flower Launch** | Triangle wave upward glide ($220\text{Hz} \rightarrow 880\text{Hz}$) | Energetic whimsical bounce with overtone shimmer. |
+| **Sonic Dash Burst** | 800Hz $\rightarrow$ 3200Hz bandpass sweep + 45Hz sub-bass shockwave | Supersonic wind displacement with weighty physical impact. |
+| **Crystal Echo Shards** | 4-voice Raag Bhupali overtone chime ($1\times, 2\times, 3\times, 4.02\times$) | Celestial harmonic bell decay with stereo flutter. |
+| **Hurt & Damage** | Sawtooth crunch + 190Hz $\rightarrow$ 80Hz vocal grunt filter | Weighty physical collision thud with organic vocal reaction. |
+| **Story Mystic Chimes** | Multi-ratio singing bowl resonances ($1\times, 1.498\times, 2.01\times, 3.02\times$) | Temple bell gong with 1.2s smooth decay on act transitions. |
+
 
